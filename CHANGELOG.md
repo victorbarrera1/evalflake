@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-15
+
+### Fixed
+
+- Reports print correctly in Windows consoles that use cp1252 (output is now UTF-8).
+
+### Changed
+
+- Python 3.10 or newer is required. GitHub's runners no longer ship 3.9, which is past end of life.
+
 ## [0.1.0] - 2026-12-15
 
 ### Added
@@ -18,5 +28,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - GitHub Action.
 - Support-bot example with a simulated model, demo GIF and false-alarm simulation.
 
-[Unreleased]: https://github.com/victorbarrera1/evalflake/compare/v0.1.0...develop
+[Unreleased]: https://github.com/victorbarrera1/evalflake/compare/v0.1.1...develop
+[0.1.1]: https://github.com/victorbarrera1/evalflake/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/victorbarrera1/evalflake/releases/tag/v0.1.0
