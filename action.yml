@@ -1,0 +1,54 @@
+name: evalflake
+description: Block PRs on real LLM eval regressions, not on flaky noise.
+author: Victor Barrera
+branding:
+  icon: check-circle
+  color: purple
+
+inputs:
+  base:
+    description: Result files, globs or directories from the base branch (space separated).
+    required: true
+  head:
+    description: Result files, globs or directories from the change under test (space separated).
+    required: true
+  alpha:
+    description: Significance level after Holm correction.
+    default: "0.05"
+  fail-on:
+    description: Comma separated verdicts that fail the step (regression, error, inconclusive, ...).
+    default: regression
+  python:
+    description: Python executable used to install and run evalflake.
+    default: python3
+
+outputs:
+  report:
+    description: Path to the Markdown report (ready to post as a PR comment).
+    value: ${{ steps.compare.outputs.report }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install evalflake
+      shell: bash
+      env:
+        PYTHON: ${{ inputs.python }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        "$PYTHON" -m pip install --quiet --disable-pip-version-check "$ACTION_PATH"
+    - name: Compare eval runs
+      id: compare
+      shell: bash
+      env:
+        PYTHON: ${{ inputs.python }}
+        BASE: ${{ inputs.base }}
+        HEAD: ${{ inputs.head }}
+        ALPHA: ${{ inputs.alpha }}
+        FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        set -f  # let evalflake expand the globs, not the shell
+        report="$RUNNER_TEMP/evalflake-report.md"
+        echo "report=$report" >> "$GITHUB_OUTPUT"
+        "$PYTHON" -m evalflake compare --base $BASE --head $HEAD \
+          --alpha "$ALPHA" --fail-on "$FAIL_ON" --markdown "$report"
