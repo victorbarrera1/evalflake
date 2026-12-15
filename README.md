@@ -86,7 +86,7 @@ JSON records can use `id` / `name` / `case` / `test` for the case and `status` (
 ## GitHub Action
 
 ```yaml
-- uses: victorbarrera1/evalflake@v0.1.0
+- uses: victorbarrera1/evalflake@v0.1.1
   with:
     base: runs/base   # result files from main (e.g. downloaded artifact)
     head: runs/head   # result files from this PR
