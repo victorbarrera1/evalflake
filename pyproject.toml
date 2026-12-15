@@ -7,7 +7,7 @@ name = "evalflake"
 version = "0.1.0"
 description = "Tell real LLM eval regressions apart from noise. A CI gate for prompt, model and agent changes."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Victor Barrera" }]
 keywords = ["llm", "evals", "evaluation", "ci", "regression", "flaky-tests", "prompt-engineering", "agents"]
@@ -40,7 +40,7 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 110
-target-version = "py39"
+target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B"]
