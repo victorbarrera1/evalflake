@@ -81,7 +81,7 @@ evalflake audit · 10 runs · 6 cases
 | **pytest-repeat** | `pytest --count 5 --junitxml out.xml`: repeated ids like `test_x[2-5]` are merged automatically |
 | **anything else** | write JSONL, one line per execution: `{"id": "refund_policy", "status": "pass"}` |
 
-JSON records can use `id` / `name` / `case` / `test` for the case and `status` (`pass`, `fail`, `error`, `skip`), `passed`, or `success` for the outcome. A truthy `error` field marks the run as *could not run*.
+JSON records can use `id` / `name` / `case` / `test` for the case and `status` (`pass`, `fail`, `error`, `skip`), `passed`, or `success` for the outcome. When a record has no `status`, a truthy `error` field marks the run as *could not run*.
 
 ## GitHub Action
 
