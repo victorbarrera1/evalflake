@@ -1,3 +1,3 @@
 """evalflake: tell real LLM eval regressions apart from noise."""
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
