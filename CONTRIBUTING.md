@@ -1,6 +1,6 @@
 # Contributing to evalflake
 
-Thanks for helping! evalflake is small on purpose: zero runtime dependencies, Python 3.9+, and statistics you can read in one sitting.
+Thanks for helping! evalflake is small on purpose: zero runtime dependencies, Python 3.10+, and statistics you can read in one sitting.
 
 ## Setup
 

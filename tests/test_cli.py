@@ -48,9 +48,9 @@ def test_compare_writes_reports_and_step_summary(write_runs, tmp_path, monkeypat
     )
     assert code == 1
     assert json.loads(capsys.readouterr().out)["counts"]["regression"] == 1
-    assert md.read_text().startswith("### ❌")
-    assert json.loads(js.read_text())["naive_failures"] == 2
-    assert summary.read_text() == md.read_text()
+    assert md.read_text(encoding="utf-8").startswith("### ❌")
+    assert json.loads(js.read_text(encoding="utf-8"))["naive_failures"] == 2
+    assert summary.read_text(encoding="utf-8") == md.read_text(encoding="utf-8")
 
 
 def test_compare_markdown_to_stdout_and_custom_fail_on(write_runs, capsys):
@@ -98,7 +98,7 @@ def test_version(capsys):
 
 SCRIPT = (
     "import os, sys; out = sys.argv[1]; n = os.environ['EVALFLAKE_RUN'];"
-    "open(out, 'w').write('<testsuite><testcase name=\"run' + n + '\"/></testsuite>')"
+    "open(out, 'w', encoding='utf-8').write('<testsuite><testcase name=\"run' + n + '\"/></testsuite>')"
 )
 
 
@@ -107,7 +107,7 @@ def test_run_command(tmp_path, capsys):
     code = main(["run", "-n", "3", "-o", str(out), "-q", "--", sys.executable, "-c", SCRIPT, "{out}"])
     assert code == 0
     assert sorted(p.name for p in out.iterdir()) == ["run-1.xml", "run-2.xml", "run-3.xml"]
-    assert 'name="run2"' in (out / "run-2.xml").read_text()
+    assert 'name="run2"' in (out / "run-2.xml").read_text(encoding="utf-8")
 
 
 def test_run_reports_missing_output(tmp_path, capsys):
@@ -128,3 +128,16 @@ def test_run_many_validates_runs(tmp_path):
 
 def test_build_command():
     assert build_command(["a", "--x={out}", "{i}"], "f.xml", 3) == ["a", "--x=f.xml", "3"]
+
+
+def test_main_switches_non_utf8_streams_to_utf8(monkeypatch, tmp_path):
+    import io
+
+    raw = io.BytesIO()
+    stream = io.TextIOWrapper(raw, encoding="cp1252")
+    monkeypatch.setattr(sys, "stdout", stream)
+    base = tmp_path / "r.jsonl"
+    base.write_text('{"id": "a", "status": "pass"}\n', encoding="utf-8")
+    assert main(["compare", "--base", str(base), "--head", str(base), "--no-step-summary"]) == 0
+    stream.flush()
+    assert "No significant regressions" in raw.getvalue().decode("utf-8")
