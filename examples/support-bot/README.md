@@ -8,7 +8,7 @@ A customer-support bot with six pytest evals and two system prompts:
 `bot.py` talks to `SimulatedLLM`, a stand-in model with seeded randomness, so the demo runs offline, for free and with the same result everywhere. The evals include the usual suspects: a flaky check, a bug that already fails on `main`, and a dependency that sometimes times out.
 
 ```bash
-pip install evalflake pytest   # or `pip install .` from the repo root
+pip install git+https://github.com/victorbarrera1/evalflake pytest   # or `pip install . pytest` from the repo root
 ./demo.sh
 ```
 
