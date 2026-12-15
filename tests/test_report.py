@@ -18,7 +18,7 @@ def test_text_report_hides_stable_and_names_the_regression():
     assert "bad" in text and "regression" in text
     assert "1 stable case hidden" in text
     assert "1 real regression." in text
-    assert "would have flagged 2 cases" in text
+    assert "would have flagged 2 cases; 1 of them looks like noise" in text
     assert "\033[" not in text
 
 
