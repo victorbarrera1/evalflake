@@ -6,7 +6,7 @@ Run your evals a few times on `main` and on your PR. evalflake compares every ca
 
 [![ci](https://github.com/victorbarrera1/evalflake/actions/workflows/ci.yml/badge.svg)](https://github.com/victorbarrera1/evalflake/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![python](https://img.shields.io/badge/python-3.9%2B-blue)
+![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 
 ![evalflake catching a prompt regression among flaky evals](docs/demo.gif)
