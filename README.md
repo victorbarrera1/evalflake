@@ -6,7 +6,7 @@ Run your evals a few times on `main` and on your PR. evalflake compares every ca
 
 [![ci](https://github.com/victorbarrera1/evalflake/actions/workflows/ci.yml/badge.svg)](https://github.com/victorbarrera1/evalflake/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![python](https://img.shields.io/badge/python-3.9%2B-blue)
+![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 
 ![evalflake catching a prompt regression among flaky evals](docs/demo.gif)
@@ -86,7 +86,7 @@ JSON records can use `id` / `name` / `case` / `test` for the case and `status` (
 ## GitHub Action
 
 ```yaml
-- uses: victorbarrera1/evalflake@v0.1.0
+- uses: victorbarrera1/evalflake@v0.1.1
   with:
     base: runs/base   # result files from main (e.g. downloaded artifact)
     head: runs/head   # result files from this PR

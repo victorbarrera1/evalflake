@@ -91,7 +91,7 @@ def _holm_tarone(
         if p_min <= alpha:
             family.append(index)
     adjusted = [1.0] * len(tested)
-    for index, value in zip(family, holm([raw[i] for i in family])):
+    for index, value in zip(family, holm([raw[i] for i in family]), strict=True):
         adjusted[index] = value
     return adjusted, len(family)
 
@@ -129,7 +129,7 @@ def compare(base: ResultSet, head: ResultSet, alpha: float = 0.05) -> Comparison
 
     adj_drop, drop_family = _holm_tarone(tested, raw_drop, alpha, "less")
     adj_gain, _ = _holm_tarone(tested, raw_gain, alpha, "greater")
-    for case, p_drop, p_gain in zip(tested, adj_drop, adj_gain):
+    for case, p_drop, p_gain in zip(tested, adj_drop, adj_gain, strict=True):
         b, h = case.base, case.head
         assert b is not None and h is not None
         base_rate, head_rate = _rate(b), _rate(h)
