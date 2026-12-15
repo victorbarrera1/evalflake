@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-15
+
 ### Added
 
 - `evalflake compare`: per-case comparison of base and head runs with a one-sided Fisher exact test, Holm correction and Tarone's filter for cases that can never be significant.
@@ -15,3 +17,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Terminal, Markdown (PR comment and GitHub job summary) and JSON reports.
 - GitHub Action.
 - Support-bot example with a simulated model, demo GIF and false-alarm simulation.
+
+[Unreleased]: https://github.com/victorbarrera1/evalflake/compare/v0.1.0...develop
+[0.1.0]: https://github.com/victorbarrera1/evalflake/releases/tag/v0.1.0
