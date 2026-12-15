@@ -128,3 +128,16 @@ def test_run_many_validates_runs(tmp_path):
 
 def test_build_command():
     assert build_command(["a", "--x={out}", "{i}"], "f.xml", 3) == ["a", "--x=f.xml", "3"]
+
+
+def test_main_switches_non_utf8_streams_to_utf8(monkeypatch, tmp_path):
+    import io
+
+    raw = io.BytesIO()
+    stream = io.TextIOWrapper(raw, encoding="cp1252")
+    monkeypatch.setattr(sys, "stdout", stream)
+    base = tmp_path / "r.jsonl"
+    base.write_text('{"id": "a", "status": "pass"}\n', encoding="utf-8")
+    assert main(["compare", "--base", str(base), "--head", str(base), "--no-step-summary"]) == 0
+    stream.flush()
+    assert "No significant regressions" in raw.getvalue().decode("utf-8")
