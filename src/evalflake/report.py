@@ -157,7 +157,7 @@ def _summary(cmp: Comparison, color: bool = False) -> list[str]:
     return [
         headline,
         f"A strict any-failure gate would have flagged {_plural(naive, 'case')};"
-        f" {noise} of them look like noise, flakiness or old failures.",
+        f" {noise} of them {'looks' if noise == 1 else 'look'} like noise, flakiness or old failures.",
     ]
 
 
