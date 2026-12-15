@@ -19,7 +19,7 @@ Zero dependencies, no API keys, no LLM-as-judge. Works with anything that writes
 
 ## Why?
 
-LLM outputs change from run to run, so eval suites flicker. One public analysis of CI data found about **1 in 40 passing evals failed on the next run with no relevant change** ([source](https://dev.to/garmdotcom/how-noisy-are-llm-evals-in-ci-16e9)). Teams react in one of two bad ways:
+LLM outputs change from run to run, so eval suites flicker. One public analysis of CI data from five open-source repos found that **a passing eval failed on the next run about 1 time in 40** ([source](https://dev.to/garmdotcom/how-noisy-are-llm-evals-in-ci-16e9)). Teams react in one of two bad ways:
 
 - **"Any failure blocks the PR."** The gate fires on noise and on bugs that were already on `main`. People learn to force-merge.
 - **"Pass rate must stay above 85%."** Averages hide the one eval that went from 5/5 to 0/5 because someone deleted a line from the prompt.
@@ -81,7 +81,7 @@ evalflake audit · 10 runs · 6 cases
 | **pytest-repeat** | `pytest --count 5 --junitxml out.xml`: repeated ids like `test_x[2-5]` are merged automatically |
 | **anything else** | write JSONL, one line per execution: `{"id": "refund_policy", "status": "pass"}` |
 
-JSON records can use `id` / `name` / `case` / `test` for the case and `status` (`pass`, `fail`, `error`, `skip`), `passed`, or `success` for the outcome. A truthy `error` field marks the run as *could not run*.
+JSON records can use `id` / `name` / `case` / `test` for the case and `status` (`pass`, `fail`, `error`, `skip`), `passed`, or `success` for the outcome. When a record has no `status`, a truthy `error` field marks the run as *could not run*.
 
 ## GitHub Action
 
